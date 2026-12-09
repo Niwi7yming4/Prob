@@ -207,7 +207,7 @@ if (typeof document !== "undefined") {
   function chooseAnswer(answer) {
     if (!selectionReady) return;
     if (chosen === answer) {
-      submit.click();
+      confirmAnswer();
     } else {
       chosen = answer;
       syncAnswers(true);
@@ -226,11 +226,11 @@ if (typeof document !== "undefined") {
       if (!event.repeat) chooseAnswer(event.key === "ArrowRight" ? 1 : 0);
     } else if (event.key === "Enter" && event.target.id !== "stop") {
       event.preventDefault();
-      if (!event.repeat && !submit.disabled) submit.click();
+      if (!event.repeat && !submit.disabled) confirmAnswer();
     }
   });
 
-  submit.addEventListener("click", () => {
+  function confirmAnswer() {
     if (!selectionReady || chosen === null) return;
     const now = performance.now();
     if (phase === "initial") {
@@ -265,7 +265,9 @@ if (typeof document !== "undefined") {
     } else {
       advance();
     }
-  });
+  }
+
+  submit.addEventListener("click", confirmAnswer);
 
   bank.tia.forEach((text, index) => {
     const field = document.createElement("fieldset");
