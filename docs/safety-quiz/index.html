@@ -33,10 +33,10 @@
       <p>看照片中央的黑色元件，判斷它的兩端是否仍與焊盤對齊。若元件向一側移動或轉歪，使兩端與焊盤錯開，請選「有偏移」。</p>
       <div class="instructions">
         <ol>
-          <li>先根據照片作答，再按 Enter 確認。</li>
+          <li>先根據照片選答案，再按同一個方向鍵或點同一選項確認。</li>
           <li>看到 AI 建議後，再選一次答案並確認。可以維持或更改原判斷。</li>
         </ol>
-        <p class="keys"><kbd>←</kbd> 無偏移　<kbd>→</kbd> 有偏移　<kbd>Enter</kbd> 確認</p>
+        <p class="keys"><kbd>←</kbd> 無偏移　<kbd>→</kbd> 有偏移　再按同一鍵或 <kbd>Enter</kbd> 確認</p>
       </div>
       <p>先做 8 題練習。每題完成後會顯示答案。第一次作答答對至少 6 題，就能繼續做預試題。</p>
       <p id="intro-error" role="alert" class="error"></p>
@@ -57,7 +57,7 @@
           <button class="choice" type="button" data-answer="1" aria-pressed="false" disabled><kbd aria-hidden="true">→</kbd> 有偏移</button>
           <button id="submit-answer" type="button" disabled>確認初判</button>
         </div>
-        <p class="keys" id="trial-keys"><kbd>←</kbd>／<kbd>→</kbd> 選擇答案，<kbd>Enter</kbd> 確認。</p>
+        <p class="keys" id="trial-keys">按同一方向鍵或點同一選項兩下確認。也可按 <kbd>Enter</kbd>。</p>
         <p id="trial-error" class="error" role="alert" hidden>圖片載入失敗。請確認預試資料夾完整。</p>
         <button id="retry-image" class="secondary" type="button" hidden>重新載入圖片</button>
         <div id="feedback" hidden>

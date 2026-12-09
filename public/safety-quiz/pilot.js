@@ -204,11 +204,18 @@ if (typeof document !== "undefined") {
   byId("retry-image").onclick = displayTrial;
   byId("next-practice").onclick = advance;
 
+  function chooseAnswer(answer) {
+    if (!selectionReady) return;
+    if (chosen === answer) {
+      submit.click();
+    } else {
+      chosen = answer;
+      syncAnswers(true);
+    }
+  }
+
   for (const button of choices) {
-    button.addEventListener("click", () => {
-      chosen = Number(button.dataset.answer);
-      syncAnswers(selectionReady);
-    });
+    button.addEventListener("click", () => chooseAnswer(Number(button.dataset.answer)));
   }
 
   document.addEventListener("keydown", event => {
@@ -216,8 +223,7 @@ if (typeof document !== "undefined") {
         event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      chosen = event.key === "ArrowRight" ? 1 : 0;
-      syncAnswers(true);
+      if (!event.repeat) chooseAnswer(event.key === "ArrowRight" ? 1 : 0);
     } else if (event.key === "Enter" && event.target.id !== "stop") {
       event.preventDefault();
       if (!event.repeat && !submit.disabled) submit.click();
