@@ -1,0 +1,9 @@
+影像來源與授權
+SolDef_AI: PCB dataset for defect detection
+Fontana、Calabrese、Agnusdei、Papadia、Del Prete，2024
+論文 DOI https://doi.org/10.3390/jmmp8030117
+原始影像與標註 https://www.kaggle.com/datasets/mauriziocalabrese/soldef-ai-pcb-dataset-for-defect-detection
+發布頁授權 GPL 3。完整條款見 GPL-3.0.txt。
+本頁影像由原圖縮放至 1280 × 720，另製作 -2 EV 與 -1.5 EV 版本。
+衍生影像依 GPL 3 提供。image-source.csv 記錄對應原圖、雜湊與輸出檔名。
+可從原始發布頁取得源檔，並用 prepare_images.py 重建本頁影像。

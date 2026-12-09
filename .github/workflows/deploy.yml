@@ -31,64 +31,15 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Cache public dataset archives
-        uses: actions/cache@v4
-        with:
-          path: .cache/safety
-          key: public-safety-data-ultra-v1-roboflow-v28
+      - name: Validate SMT pilot
+        run: node scripts/validate_smt_pilot.cjs
 
-      - name: Prepare multi-topic image questions
-        run: |
-          python3 -m pip install --quiet Pillow
-          python3 scripts/build_safety_questions.py
-
-      - name: Validate 48-question safety quiz
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const html = fs.readFileSync('docs/safety-quiz/index.html', 'utf8');
-          const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
-          if (!script) throw Error('Quiz script missing');
-          new Function(script);
-          const data = JSON.parse(script.match(/const DATA=(\[[^\n]+\]);/)?.[1] || 'null');
-          if (!Array.isArray(data) || data.length !== 48) throw Error('Expected 48 questions');
-          if (new Set(data.map(x => x.sourceOriginal)).size !== 48) throw Error('Duplicate original images');
-          for (const item of data) {
-            if (!/^.+\.jpg$/i.test(item.image) || !/^[0123]+$/.test(item.codes)) throw Error('Invalid source data');
-          }
-          const source = JSON.parse(fs.readFileSync('docs/safety-quiz/data.json', 'utf8'));
-          if(source.length !== 48 || new Set(source.map(x => x.category)).size !== 9) throw Error('Expected 48 diverse questions across 9 topics');
-          if(new Set(source.map(x => x.source + ':' + x.sourceOriginal)).size !== 48) throw Error('Repeated source photos');
-          const yes = source.filter(x => x.correct === '是').length;
-          if(yes !== 24) throw Error('Yes/no distribution is not balanced');
-          for (const x of source) {
-            if (!fs.existsSync('docs/safety-quiz/' + x.image.replace('./', ''))) throw Error('Missing image ' + x.image);
-          }
-          for (const addon of ['flow-addon.js','data-addon.js','visual-tutorial.js']) {
-            new Function(fs.readFileSync('docs/safety-quiz/' + addon, 'utf8'));
-          }
-          const tutorial=JSON.parse(fs.readFileSync('docs/safety-quiz/tutorial.json','utf8'));
-          if(tutorial.length !== 2) throw Error('Two separate practice images are required');
-          if(tutorial.some(q=>!fs.existsSync('docs/safety-quiz/'+q.image.replace('./','')))) throw Error('Missing practice image');
-          if(!html.includes('visual-tutorial.js') || !html.includes('experiment.css')) throw Error('Tutorial/AI styling not linked');
-          if(!html.includes('evidenceLayer') || !html.includes('surveyRounds')) throw Error('AI overlay or two surveys missing');
-          const mobileCss = fs.readFileSync('docs/safety-quiz/mobile.css','utf8');
-          if (!html.includes('href="./mobile.css') || !html.includes('class="answer-dock"'))
-            throw Error('Mobile quiz layout or source file missing');
-          if (!mobileCss.includes('max-width: 720px') || !mobileCss.includes('.answer-dock'))
-            throw Error('Mobile-first stylesheet missing');
-          console.log('PASS: 48 source images, nine topics, balanced questions and dedicated mobile UI');
-          NODE
-
-      - name: Save source-backed quiz images and manifest to GitHub
+      - name: Sync pilot files to GitHub Pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/safety-quiz
           if ! git diff --cached --quiet; then
-            git commit -m "Update 48 diverse industrial safety images and study flow"
+            git commit -m "Sync SMT pilot to GitHub Pages"
             git push origin HEAD:main
-          else
-            echo "Question bank and images are already synchronized"
           fi
-

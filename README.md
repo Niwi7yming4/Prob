@@ -46,15 +46,12 @@ Vite 設定使用 `base: './'`，build 後會輸出到 `docs/`，上傳到 GitHu
 
 所有原始碼以 UTF-8 without BOM 儲存。若在 Windows PowerShell 讀取中文檔，請使用 `-Encoding UTF8`。
 
-## 工業安全 × AI 影像判讀（48 題範例）
+## SMT 影像判讀預試
 
-- GitHub Pages：<https://niwi7yming4.github.io/Prob/safety-quiz/>
-- 可維護原始檔：`public/safety-quiz/index.html`
-- 靜態網站輸出：`docs/safety-quiz/index.html`
-- 48 個不重複的原始影像，另有 2 張獨立教學照片。四種實驗條件各 12 題；其中 22 題考察兩類物件共同辨識。
-- 研究流程（依 DOCX）：**2 題教學（不計分）→ 24 題 → 組間休息 → 24 題 → 1 次 Jian 12 題信任量表 → 結果**。Demo 則是 **2 題教學 → 四種實驗條件各 1 題（共 4 題）→ 3 題問卷試填 → 結果**。Demo 問卷只示範操作，不當成完整信任量表。
-- 支援研究者題庫核對、作答結果 CSV／JSON 匯出、localStorage 暫存；不蒐集或上傳資料至伺服器。
-- 題庫為 48 張不同照片、9 種主題：防護手套 6、警示錐 6、施工機具 8、護目鏡 6、工程車輛 6、安全鞋 4、反光背心 4、安全帽 4、人員與機具同場 4。
-- 影像與物件標註來自 [Ultralytics Construction-PPE](https://docs.ultralytics.com/datasets/detect/construction-ppe/)（AGPL-3.0）和 [Roboflow Construction Site Safety](https://universe.roboflow.com/roboflow-universe-projects/construction-site-safety/dataset/28)（專案標示 CC BY 4.0），後者經 [Kaggle 公開鏡像](https://www.kaggle.com/datasets/snehilsanyal/construction-site-safety-image-dataset-roboflow)取得。逐題檔名、來源、類別、答案、文字正反向均見 `docs/safety-quiz/data.json`；來源清單見 `docs/safety-quiz/sources.csv`。
-- **重要：** 資料集標註不等於人工確認的標準答案；負向問句為展示版的暫行安排，正式研究應檢查否定語句對反應時間的影響。圖片可能包含不同原始權利人，正式對外使用前應依圖片來源檢查再利用權利。
-- 這是研究操作原型，不是真正執行電腦視覺辨識的 AI 系統。
+[開啟預試](https://niwi7yming4.github.io/Prob/safety-quiz/)
+
+- 直接開始練習。左鍵選無偏移、右鍵選有偏移、Enter 確認。支援滑鼠。
+- 題本、匿名代碼與順序自動分配，預設昏暗曝光為 −2 EV。施測者可用 `?setup=1` 指定設定。
+- 兩組各 8 題的獨立練習，通過後做 48 題，再填 TiA 問卷。每人收到 34 則正確、14 則錯誤的預設 AI 建議。
+- 結果可在本機匯出 JSON 或 CSV。頁面無後端資料收集。
+- 維護 `public/safety-quiz/`，Vite 會複製到 `docs/safety-quiz/`。影像的原圖出處、授權及重建方式見該目錄的 `image-credits.txt`。
