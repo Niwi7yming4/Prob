@@ -119,10 +119,12 @@ if (typeof document !== "undefined") {
       return;
     }
     if (studyArea.hidden || phase !== "initial") return;
+    const exposureEV = light ? bank.exposures[session.exposure] : 0;
     row = {
       stage, attempt: stage === "practice" ? attempt + 1 : null, order: index + 1, block: block ?? null,
       item: id, position: current.position, original: current.original, image: source,
-      exposureEV: light ? bank.exposures[session.exposure] : 0, light: light ? "dim" : "bright",
+      exposureEV, light: light ? "dim" : "bright",
+      originalExposureEV: Number(((current.brightEV ?? 0) + exposureEV).toFixed(5)),
       truth: current.truth, ai: correct ? current.truth : 1 - current.truth, aiCorrect: correct,
       initial: null, final: null, initialMs: null, finalMs: null, changed: null
     };
@@ -184,7 +186,7 @@ if (typeof document !== "undefined") {
     }
     session = {
       bank: bank.version, participant: values?.get("participant").trim() || "P-" + seed.toString(16).padStart(8, "0"),
-      booklet, seed, exposure: values?.get("exposure") || "dim20", setupNote: values?.get("setupNote").trim() || "",
+      booklet, seed, exposure: values?.get("exposure") || bank.defaultExposure, setupNote: values?.get("setupNote").trim() || "",
       started: new Date().toISOString(),
       viewport: {width: innerWidth, height: innerHeight, devicePixelRatio}, status: "in_progress",
       plannedOrder: order.map(trial => trial[0]), trials: [], practice: [], tia: null
@@ -335,7 +337,7 @@ if (typeof document !== "undefined") {
   byId("download-json").onclick = () => saveFile(JSON.stringify(session, null, 2), "application/json", "json");
   byId("download-csv").onclick = () => {
     const fields = [
-      "stage","attempt","order","block","item","position","original","image","light","exposureEV","truth",
+      "stage","attempt","order","block","item","position","original","image","light","exposureEV","originalExposureEV","truth",
       "ai","aiCorrect","initial","final","initialMs","finalMs","changed"
     ];
     const csv = [[ "participant","booklet","seed","status", ...fields], ...session.trials.map(t =>

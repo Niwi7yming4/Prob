@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SMT 影像判讀｜預試</title>
   <link rel="stylesheet" href="pilot.css">
-  <script defer src="bank.js"></script>
-  <script defer src="pilot.js?v=20261210-double-confirm"></script>
+  <script defer src="bank.js?v=20261217-blue"></script>
+  <script defer src="pilot.js?v=20261217-blue"></script>
 </head>
 <body>
   <header class="site-header">SMT 影像判讀</header>
@@ -18,7 +18,7 @@
         <div class="fields">
           <label>參與者代碼<input name="participant" required pattern="[A-Za-z0-9][A-Za-z0-9_\-]{1,23}" placeholder="例如 P01" autocomplete="off" maxlength="24"></label>
           <label>題本<select name="booklet"><option value="1">題本 1</option><option value="2">題本 2</option><option value="3">題本 3</option><option value="4">題本 4</option></select></label>
-          <label>昏暗曝光<select name="exposure"><option value="dim20">−2.0 EV</option><option value="dim15">−1.5 EV</option></select></label>
+          <label>昏暗曝光<select name="exposure"><option value="dim40">−4.0 EV（預設）</option><option value="dim35">−3.5 EV（重測）</option></select></label>
           <label>亂數種子<input name="seed" type="number" min="1" max="4294967295" step="1" placeholder="留白自動產生"></label>
           <label class="across">螢幕與環境照明記錄<input name="setupNote" placeholder="例如 螢幕亮度 60%，室內燈全開" maxlength="160"></label>
         </div>
