@@ -340,8 +340,10 @@ if (typeof document !== "undefined") {
       "stage","attempt","order","block","item","position","original","image","light","exposureEV","originalExposureEV","truth",
       "ai","aiCorrect","initial","final","initialMs","finalMs","changed"
     ];
-    const csv = [[ "participant","booklet","seed","status", ...fields], ...session.trials.map(t =>
-      [session.participant, session.booklet, session.seed, session.status, ...fields.map(key => t[key])])]
+    const tiaFields = bank.tia.map((_, i) => "tia" + (i + 1));
+    const tiaValues = bank.tia.map((_, i) => session.tia?.[i] ?? null);
+    const csv = [[ "participant","booklet","seed","status", ...fields, ...tiaFields], ...session.trials.map(t =>
+      [session.participant, session.booklet, session.seed, session.status, ...fields.map(key => t[key]), ...tiaValues])]
       .map(r => r.map(v => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(",")).join("\r\n");
     saveFile("\uFEFF" + csv, "text/csv;charset=utf-8", "csv");
   };
