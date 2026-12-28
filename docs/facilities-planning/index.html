@@ -38,6 +38,17 @@ body.studio-mode>aside,body.studio-mode>main,body.studio-mode>.mobilebar,body.st
 #st-return{position:fixed;right:20px;bottom:20px;z-index:999;padding:12px 18px;background:#efb856;color:#17252a;border:1px solid #443d2d;font-weight:bold;cursor:pointer}
 @media(max-width:900px){.st-wrap{padding:20px 3vw}.st-layout{grid-template-columns:1fr}.st-rail{display:grid;grid-template-columns:1fr 1fr;gap:10px}.st-rail-head{grid-column:1/-1}#st-steps{align-content:start}.st-quiz{border-top:0;margin:0;padding:0}.st-header{height:auto;min-height:60px;padding:10px 3vw}.st-menu button{font-size:11px;padding:6px}.st-brand{font-size:14px}.st-logo{height:32px;width:32px}.st-explain{padding:14px;grid-template-columns:30px 1fr}.st-explain h2{font-size:20px}.st-explain p{font-size:14px}#st-chapters{grid-template-columns:repeat(4,1fr)}#st-chapters button{font-size:12px;padding:7px}}@media(max-width:480px){.st-rail{grid-template-columns:1fr}.st-title h1{font-size:26px}.st-panelbar{padding:8px}.st-transport span{font-size:10px}.st-menu button{max-width:115px}.st-action input[type=range]{max-width:90px}.st-bottom button{font-size:12px;padding:8px}}
 @media print{#studio,#st-return{display:none!important}body.studio-mode>main{display:block!important}}
+/* Override the legacy reference manual sidebar only inside the workshop. */
+#studio .st-rail{position:static!important;inset:auto!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important;display:block!important;transform:none!important}
+#studio .st-header{position:sticky;top:0}
+#studio .st-wrap{padding-top:20px}
+#studio .st-title{margin-bottom:10px}
+#studio .st-source{margin:8px 0}
+#studio #st-canvas{max-height:46vh;object-fit:contain}
+#studio .st-panelbar{padding:8px 14px}
+#studio .st-explain{min-height:0}
+@media(max-width:900px){#studio .st-rail{display:grid!important}#studio #st-canvas{max-height:none}}
+@media(max-width:480px){#studio .st-rail{display:block!important}}
 </style></head><body class="studio-mode"><div id="studio">
 <header class="st-header"><a href="../" class="st-brand"><span class="st-logo">FP</span><span>設施規劃<strong>FACILITIES PLANNING / LAB</strong></span></a><div class="st-menu"><button id="st-manual">完整講義・原題與答案</button><button id="st-home">章節總覽</button></div></header>
 <div class="st-wrap"><div class="st-overline">工業工程 / 實作教學</div><div class="st-title"><h1 id="st-title">機台需求與重工</h1><span id="st-count">01 / 08</span></div>
