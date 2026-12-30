@@ -73,6 +73,7 @@ if (typeof document !== "undefined") {
   let dirty = false;
 
   function show(screen, focus = true) {
+    byId("setup-link").hidden = screen !== "intro" || !!session;
     for (const id of screens) byId(id).hidden = id !== screen;
     if (focus) byId(screen).querySelector("h1").focus();
   }
@@ -195,6 +196,7 @@ if (typeof document !== "undefined") {
     return true;
   }
 
+  byId("setup-link").hidden = false;
   if (new URLSearchParams(window.location.search).get("setup") === "1") show("setup", false);
   byId("setup-form").addEventListener("submit", event => {
     event.preventDefault();
@@ -319,6 +321,8 @@ if (typeof document !== "undefined") {
     byId("finish-message").textContent = status === "practice_not_passed"
       ? "兩組練習均未達初判門檻。請告知施測者，依事前說明處理紀錄。"
       : "請告知施測者。經參與者同意保存的紀錄，可在本機下載。";
+    const count = session.tia?.filter(x => x != null).length ?? 0;
+    byId("survey-count").textContent = session.tia ? "信任問卷已填 " + count + "／" + bank.tia.length + " 題，略過 " + (bank.tia.length-count) + " 題。" : "尚未填寫信任問卷。";
     show("finish");
   }
 
@@ -334,6 +338,9 @@ if (typeof document !== "undefined") {
     if (extension === "json") dirty = false;
   }
 
+  byId("download-xlsx").onclick = () => {
+    saveFile(studyReport(session,bank), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "xlsx");
+  };
   byId("download-json").onclick = () => saveFile(JSON.stringify(session, null, 2), "application/json", "json");
   byId("download-csv").onclick = () => {
     const fields = [

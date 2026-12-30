@@ -72,3 +72,7 @@ dialog::backdrop { background:#0007; }
   .stimulus img { height:min(44vh,55vw); }
   .fields { grid-template-columns:1fr; }
 }
+
+.site-header { display:flex; align-items:center; justify-content:space-between; min-height:40px; }
+#setup-link:not([hidden]) {display:grid;place-items:center;color:inherit;width:40px;height:40px;border-radius:4px}
+#setup-link:hover,#setup-link:focus-visible {background:#eee}

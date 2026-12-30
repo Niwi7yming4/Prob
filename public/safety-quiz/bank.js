@@ -1,5 +1,5 @@
 window.smtBank = {
-  "version": "pilot-blue-positions-20261217",
+  "version": "pilot-blue-positions-r8-01",
   "question": "中央元件有偏移嗎？",
   "pass": 6,
   "defaultExposure": "dim40",
@@ -370,15 +370,15 @@ window.smtBank = {
     },
     "F31": {
       "id": "F31",
-      "position": "CS4-R3",
+      "position": "CS4-R8",
       "truth": 0,
-      "original": "WIN_20220329_16_14_52_Pro.jpg",
+      "original": "WIN_20220329_16_15_08_Pro.jpg",
       "files": {
-        "bright": "images/blue-v2/F31-bright.jpg",
-        "dim40": "images/blue-v2/F31-dim40.jpg",
-        "dim35": "images/blue-v2/F31-dim35.jpg"
+        "bright": "images/blue-v2/F31-R8-bright.jpg",
+        "dim40": "images/blue-v2/F31-R8-dim40.jpg",
+        "dim35": "images/blue-v2/F31-R8-dim35.jpg"
       },
-      "brightEV": 0.45635
+      "brightEV": 0.37678
     },
     "F32": {
       "id": "F32",

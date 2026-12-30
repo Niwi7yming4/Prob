@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SMT 影像判讀｜預試</title>
-  <link rel="stylesheet" href="pilot.css">
-  <script defer src="bank.js?v=20261217-blue"></script>
-  <script defer src="pilot.js?v=20261217-blue"></script>
+  <link rel="stylesheet" href="pilot.css?v=report-r8-1">
+  <script defer src="bank.js?v=report-r8-1"></script>
+  <script defer src="report.js?v=report-r8-1"></script>
+  <script defer src="pilot.js?v=report-r8-1"></script>
 </head>
 <body>
-  <header class="site-header">SMT 影像判讀</header>
+  <header class="site-header">SMT 影像判讀<a id="setup-link" href="?setup=1" title="施測者設定" aria-label="施測者設定" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h3m6 0h9M3 12h10m6 0h2M3 19h5m6 0h7"/><circle cx="9" cy="5" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="11" cy="19" r="3"/></svg></a></header>
   <main>
     <section id="setup" class="panel" hidden>
       <h1>預試設定</h1>
@@ -20,7 +21,7 @@
           <label>題本<select name="booklet"><option value="1">題本 1</option><option value="2">題本 2</option><option value="3">題本 3</option><option value="4">題本 4</option></select></label>
           <label>昏暗曝光<select name="exposure"><option value="dim40">−4.0 EV（預設）</option><option value="dim35">−3.5 EV（重測）</option></select></label>
           <label>亂數種子<input name="seed" type="number" min="1" max="4294967295" step="1" placeholder="留白自動產生"></label>
-          <label class="across">螢幕與環境照明記錄<input name="setupNote" placeholder="例如 螢幕亮度 60%，室內燈全開" maxlength="160"></label>
+          <label class="across">現場備註（選填，可另記在施測表）<input name="setupNote" placeholder="可填場次、座位或環境紀錄表編號" maxlength="160"></label>
         </div>
         <label class="confirm"><input type="checkbox" name="consent" required> 已完成研究說明並取得參與者的知情同意</label>
         <p id="setup-error" class="error" aria-live="polite"></p>
@@ -38,6 +39,7 @@
         </ol>
         <p class="keys"><kbd>←</kbd> 無偏移　<kbd>→</kbd> 有偏移　再按同一鍵或 <kbd>Enter</kbd> 確認</p>
       </div>
+      <p>忽略棉絮、碎屑與焊錫尖刺，只看中央元件本體是否對齊兩側焊盤。</p>
       <p>先做 8 題練習。每題完成後會顯示答案。第一次作答答對至少 6 題，就能繼續做預試題。</p>
       <p id="intro-error" role="alert" class="error"></p>
       <button id="start-practice" type="button">開始練習</button>
@@ -85,9 +87,11 @@
     <section id="finish" class="panel" hidden>
       <h1 id="finish-title" tabindex="-1">作答完成</h1>
       <p id="finish-message"></p>
+      <p id="survey-count"></p>
       <div class="actions">
-        <button id="download-json">下載完整紀錄（JSON）</button>
-        <button id="download-csv" class="secondary">下載逐題紀錄（CSV）</button>
+        <button id="download-xlsx">下載中文報表（Excel）</button>
+        <button class="secondary" id="download-json">下載完整紀錄（JSON）</button>
+        <button id="download-csv" class="secondary">下載分析資料（CSV）</button>
       </div>
       <p id="download-status" aria-live="polite"></p>
     </section>
